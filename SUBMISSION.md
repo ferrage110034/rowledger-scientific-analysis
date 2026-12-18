@@ -70,7 +70,7 @@ Skill，在组织方固定的 3 个科研案例上把原始表推进到可交回
 - **中文列名 + 缺失 + 重复**（7 行、3 分组、1 个 NA、2 条重复）：`status=success`，
   分组客观统计恢复（`group_field=批次`、2 个字段的组台账），重复组被 `quality.json` 检出并给
   首条灵敏度 n，缺失不计入均值；期间修复了条形图 `label` 键的 bug 与中文小样本分组列误判。
-- **自测 39/39 通过**（统计 / 图件 / 组台账 / 回归）；**对照基线** `resources/benchmark.py` 产出
+- **自测 41/41 通过**（统计 / 图件 / 组台账 / 回归）；**对照基线** `resources/benchmark.py` 产出
   `benchmark_baseline.json`，并排记录朴素做法与 RowLedger 在同一数据上的差异（含组台账与检验 id）。
 - **本地评测器**（朱先生威能3 的 local-eval-skill，agent-6aefb2fd）：**PASS，0 FAIL / 0 WARN，
   可测 56/56**（含运行期 R1–R8）；S1–S10、C1/C2、D1–D4、E1–E5、P1–P4 全 PASS。

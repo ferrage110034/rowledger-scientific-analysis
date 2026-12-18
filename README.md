@@ -68,7 +68,7 @@ report.py                 报告渲染（数据字典 / 分组比较 / 关键结
 example/                  自包含合成示例（measure.csv + plan）
 resources/                plan 参考、方法边界、benchmark（朴素 vs RowLedger）
 references/REFERENCES.md  图表选型/编码/标注/导出规范与常见误用
-tests/                    39 项自测（统计 / 图件 / 组台账 / 回归）
+tests/                    41 项自测（统计 / 图件 / 组台账 / 回归）
 ```
 
 ## 依赖

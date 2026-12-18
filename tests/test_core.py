@@ -133,6 +133,26 @@ class TestContractAdapter(unittest.TestCase):
         self.assertEqual(out['analysis'], [{'n': 3}])
         self.assertTrue(out['contract_coverage']['all_present'])
 
+    def test_statement_named_blocks_resolve(self):
+        """The statement names three blocks in prose; those names must resolve."""
+        case = {'case_id': 'c3', 'output_contract': {
+            'analysis_result': 'object', 'quality_evidence': 'object',
+            'anomaly_notes': 'string', 'data_dictionary': 'object', 'case_id': 's'}}
+        base = {'case_id': 'c3', 'status': 'success',
+                'analysis_result': {'statistics': []},
+                'quality_evidence': {'artifacts': {}},
+                'anomaly_notes': {'warnings': []},
+                'data_dictionary': {'fields': []}}
+        out = contract.build_result(case, base)
+        self.assertEqual(out['contract_coverage']['missing'], [])
+        self.assertTrue(out['contract_coverage']['all_present'])
+
+    def test_unknown_statement_field_still_reported_missing(self):
+        case = {'case_id': 'c4', 'output_contract': {'totally_unknown_field': 'x'}}
+        out = contract.build_result(case, {'case_id': 'c4', 'status': 'success'})
+        self.assertFalse(out['contract_coverage']['all_present'])
+        self.assertEqual(out['contract_coverage']['missing'], ['totally_unknown_field'])
+
 
 class TestEndToEndVerify(unittest.TestCase):
     def test_run_then_verify_detects_and_passes(self):

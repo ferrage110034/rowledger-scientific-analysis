@@ -97,6 +97,24 @@ _ALIASES = {
     'rendering': 'rendering',
     'evidence': 'artifacts',
     'provenance': 'provenance',
+    # The challenge statement names three output blocks in prose: the analysis
+    # result, the quality/reproducibility evidence, and the anomaly notes. A
+    # contract written from that prose uses those names, so they must resolve to
+    # the real computed blocks rather than fall through as missing.
+    'analysis_result': 'analysis_result',
+    'analysis_results': 'analysis_result',
+    'result': 'analysis_result',
+    'main_result': 'analysis_result',
+    'quality_evidence': 'quality_evidence',
+    'reproduction_evidence': 'quality_evidence',
+    'reproducibility': 'quality_evidence',
+    'audit': 'quality_evidence',
+    'anomaly_notes': 'anomaly_notes',
+    'anomalies': 'anomaly_notes',
+    'anomaly': 'anomaly_notes',
+    'data_dictionary': 'data_dictionary',
+    'field_dictionary': 'data_dictionary',
+    'columns': 'data_dictionary',
 }
 
 
