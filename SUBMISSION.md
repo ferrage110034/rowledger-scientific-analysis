@@ -29,7 +29,11 @@ Skill，在组织方固定的 3 个科研案例上把原始表推进到可交回
   组间比较表、**关键结论（每条标注来源文件与作用域）**、复现与核对说明；
 - `sources.py`：只读、显式字段映射的数据导入（CSV/TSV/JSON/JSONL/只读 SQLite）；
 - `contract.py`：从 `/input/case.json` 读 `output_contract` 并把 `result.json` 映射到契约，
-  `all_present` 实算。
+  `all_present` 实算；
+- `report.py`：除数据字典/分组比较/关键结论外，`result.json` 还以题面点名的三块暴露结果：
+  `analysis_result`（统计/检验/组台账/模型/报告/图件数）、`quality_evidence`（质量检查/逐元素核对/
+  产物哈希/复现命令/软件版本）、`anomaly_notes`（缺失/排除/重复/检验失败/图件失败/警告/镜像差异），
+  另加 `data_dictionary` 字段块；契约写这些名字时可直接解析，而非报缺失。
 
 ### 关键流程与设计
 
@@ -70,6 +74,12 @@ Skill，在组织方固定的 3 个科研案例上把原始表推进到可交回
 - **中文列名 + 缺失 + 重复**（7 行、3 分组、1 个 NA、2 条重复）：`status=success`，
   分组客观统计恢复（`group_field=批次`、2 个字段的组台账），重复组被 `quality.json` 检出并给
   首条灵敏度 n，缺失不计入均值；期间修复了条形图 `label` 键的 bug 与中文小样本分组列误判。
+- **真实 SQLite**（多表 `lab.db`，`sample` 分组）：`status=success`，按显式只读查询读测量表，
+  2 字段组台账、ANOVA + 3 组两两比较正常；查询失败/空表由 `sources.database` 显式报错。
+- **1030 行 Concrete 式数据**（11 个龄期分组、含 OLS 回归）：约 **1.8 秒**跑完，14 张图、
+  组台账 3 字段、11 组两两比较 55 对、OLS R²≈0.785；`run.py verify` 逐字节通过。远低于 900 秒预算。
+- **映射式 output_contract**（题面点名的“分析结果/质量与复现证据/异常说明”三块）：8/8 字段全覆盖
+  （`all_present=true`），未知字段仍如实记为缺失（不虚构）。
 - **自测 41/41 通过**（统计 / 图件 / 组台账 / 回归）；**对照基线** `resources/benchmark.py` 产出
   `benchmark_baseline.json`，并排记录朴素做法与 RowLedger 在同一数据上的差异（含组台账与检验 id）。
 - **本地评测器**（朱先生威能3 的 local-eval-skill，agent-6aefb2fd）：**PASS，0 FAIL / 0 WARN，
