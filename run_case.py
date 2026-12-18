@@ -253,18 +253,24 @@ def execute(case_path, out):
         dataset = _resolve_dataset(case, case_dir)
         plan = _auto_plan(case, dataset, case_dir)
 
-    plan_path = out.parent / (out.name + '_plan.json')
+    # ``run`` requires an empty output directory, so the derived plan is written to
+    # a temp dir first (its parent /app is not guaranteed writable in the
+    # evaluation container) and a copy is kept in the output afterwards.
     out.mkdir(parents=True, exist_ok=True)
-    dump(plan_path, plan)
-    try:
-        runner.run(plan_path, out)
-    except Exception as exc:  # keep an honest failed result, never crash silently
-        result_path = out / 'result.json'
-        if not result_path.exists():
-            dump(result_path, {'case_id': case.get('case_id', 'case'),
-                               'status': 'failed',
-                               'error': f'{type(exc).__name__}: {exc}',
-                               'uncertainty': 'Analysis stopped before completion.'})
+    import tempfile
+    with tempfile.TemporaryDirectory(prefix='ledger-plan-') as tmp:
+        plan_path = Path(tmp) / 'plan.effective.json'
+        dump(plan_path, plan)
+        try:
+            runner.run(plan_path, out)
+        except Exception as exc:  # keep an honest failed result, never crash silently
+            result_path = out / 'result.json'
+            if not result_path.exists():
+                dump(result_path, {'case_id': case.get('case_id', 'case'),
+                                   'status': 'failed',
+                                   'error': f'{type(exc).__name__}: {exc}',
+                                   'uncertainty': 'Analysis stopped before completion.'})
+    dump(out / 'plan.effective.json', plan)
     coverage = contract.finalize(case_path, out / 'result.json')
     _refresh_manifest(out)
     return coverage

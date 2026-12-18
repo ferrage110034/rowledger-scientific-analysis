@@ -163,7 +163,7 @@ python run.py verify demo-output
 
 ## 10. 自查与对照证据
 
-- **自测**：`python -m unittest tests.test_core tests.test_figures tests.test_groups -v`（34 项）覆盖描述统计、检验、回归、组级台账（每组行号、四分位数、单组不造检验）、清洗不静默去重、契约不造假、`verify` 能发现被手改的报告，以及图件双后端一致性与逐元素核对。
+- **自测**：`python -m unittest tests.test_core tests.test_figures tests.test_groups tests.test_regressions -v`（39 项）覆盖描述统计、检验、回归、组级台账（每组行号、四分位数、单组不造检验）、清洗不静默去重、契约不造假、`verify` 能发现被手改的报告，以及图件双后端一致性与逐元素核对。
 - **对照/基线**：`python resources/benchmark.py` 在同一数据上并排跑“朴素做法（NA 当 0、保留重复、饼图/无标注）”与 RowLedger，把差异写入 `resources/benchmark_baseline.json`（含组台账与检验 id 的对照）。**这是本地可复现证据，不是平台分数**。
 - **规则手册**：`references/REFERENCES.md` 汇总图表选型、编码、标注、导出规格与常见误用清单。
 
