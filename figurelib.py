@@ -1,4 +1,4 @@
-"""Publication-grade scientific figure engine for RowViz.
+"""Publication-grade scientific figure engine for RowLedger.
 
 Pure standard library for the SVG (vector) backend; Pillow is used only for the
 PNG raster backend at a print resolution (default 300 dpi). Both backends draw

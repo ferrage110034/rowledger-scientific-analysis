@@ -1,6 +1,6 @@
 {
   "dataset": "example/measure.csv (6 synthetic rows; reading has one NA; mapped rows 2 and 3 are identical)",
-  "note": "Deterministic local reproduction of the difference between a naive ad-hoc figure recipe and RowViz on the SAME data. Not a platform score. The platform runs its own base-vs-skill whiteboard on the fixed cases.",
+  "note": "Deterministic local reproduction of the difference between a naive ad-hoc figure recipe and RowLedger on the SAME data. Not a platform score. The platform runs its own base-vs-skill whiteboard on the fixed cases.",
   "naive_baseline": {
     "chart_for_categorical": "pie chart",
     "error_bar": "absent",
@@ -12,7 +12,7 @@
     "colorblind_check": "none",
     "export": "screen PNG (72 dpi), no vector"
   },
-  "rowviz": {
+  "rowledger": {
     "chart_for_categorical": "sorted bar chart of counts (not pie)",
     "error_bar": "box: Tukey 1.5xIQR whiskers + mean triangle; test: mean-diff 95% CI",
     "axis_units": "axis titles carry units (signal (mV), time (s))",
@@ -74,10 +74,10 @@
     "export": "editable SVG vector + 300 dpi PNG at 3.5 in column width"
   },
   "observed_differences": [
-    "naive casts NA to 0 -> reading mean with n=6; RowViz excludes it -> valid n=5 and reports the missing count (sample size and center both wrong in baseline).",
-    "naive silently keeps the duplicated mapped row; RowViz reports the duplicate group and a first-only sensitivity n without deleting data.",
-    "naive draws a pie for the categorical and omits error bars/units; RowViz uses a sorted bar of counts, states the error-bar definition, and puts units on axes.",
-    "naive exports a 72 dpi screen PNG; RowViz exports editable SVG + 300 dpi PNG at a fixed column width with a colorblind-safe palette.",
-    "naive states only a mean; RowViz also emits a group ledger (row ids per group, recomputed mean/SD/quartiles) plus an omnibus test with a stable T-id and Holm pairwise p-values, so every number can be traced back to its rows."
+    "naive casts NA to 0 -> reading mean with n=6; RowLedger excludes it -> valid n=5 and reports the missing count (sample size and center both wrong in baseline).",
+    "naive silently keeps the duplicated mapped row; RowLedger reports the duplicate group and a first-only sensitivity n without deleting data.",
+    "naive draws a pie for the categorical and omits error bars/units; RowLedger uses a sorted bar of counts, states the error-bar definition, and puts units on axes.",
+    "naive exports a 72 dpi screen PNG; RowLedger exports editable SVG + 300 dpi PNG at a fixed column width with a colorblind-safe palette.",
+    "naive states only a mean; RowLedger also emits a group ledger (row ids per group, recomputed mean/SD/quartiles) plus an omnibus test with a stable T-id and Holm pairwise p-values, so every number can be traced back to its rows."
   ]
 }

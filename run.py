@@ -1,4 +1,4 @@
-"""RowViz 1.1.0. Python 3.10+, offline core (visualization-specialised)."""
+"""RowLedger 1.2.0. Python 3.10+, offline multistep scientific analysis core."""
 import argparse
 import csv
 import json
@@ -210,7 +210,7 @@ def _build_result(cfg, state, meta, qc, result, artifact_hashes, figures=None,
         'change_record': 'changes.json',
         'artifacts': artifact_hashes,
         'reproduction': 'python run.py verify <output-directory>',
-        'software': {'rowviz': state['version'], 'python': state['python'],
+        'software': {'rowledger': state['version'], 'python': state['python'],
                      'sqlite': state['sqlite']},
         **blocks,
     }
@@ -260,9 +260,9 @@ def _rendering_record(manifest, viz_diag):
                 previews.append(name)
     backend = None
     if any(m.get('png') for m in ok_figs):
-        backend = 'rowviz-figure-engine (SVG vector + Pillow PNG raster)'
+        backend = 'rowledger-figure-engine (SVG vector + Pillow PNG raster)'
     elif any(m.get('svg') for m in ok_figs):
-        backend = 'rowviz-figure-engine (SVG vector only; Pillow unavailable)'
+        backend = 'rowledger-figure-engine (SVG vector only; Pillow unavailable)'
     return {
         'status': 'ok' if ok_figs else ('not_attempted' if not manifest else 'failed'),
         'ok': bool(ok_figs),
@@ -425,7 +425,7 @@ def verify(out):
     qc = read_json(out / 'quality.json')
     if qc['n_clean'] != len(rows):
         raise ValueError('clean.csv row count differs from quality.json')
-    with tempfile.TemporaryDirectory(prefix='rowviz-verify-') as tmp:
+    with tempfile.TemporaryDirectory(prefix='rowledger-verify-') as tmp:
         tmpp = Path(tmp)
         render(tmpp, {**cfg, '_status': final['status']}, qc, recomputed['stats'],
                final.get('warnings', []), recomputed['categorical'],

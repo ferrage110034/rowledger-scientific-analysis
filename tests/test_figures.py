@@ -31,7 +31,7 @@ def _clean_rows():
 class TestFigureKinds(unittest.TestCase):
 
     def setUp(self):
-        self.tmp = tempfile.mkdtemp(prefix='rowviz-fig-')
+        self.tmp = tempfile.mkdtemp(prefix='rowledger-fig-')
         self.dir = Path(self.tmp)
         self.rows = _clean_rows()
 
@@ -87,7 +87,7 @@ class TestDualBackendConsistency(unittest.TestCase):
 
     def test_png_metadata_and_ink(self):
         from PIL import Image
-        tmp = Path(tempfile.mkdtemp(prefix='rowviz-dual-'))
+        tmp = Path(tempfile.mkdtemp(prefix='rowledger-dual-'))
         rows = _clean_rows()
         ctx = viz._hist_ctx(rows, 'signal', 'mV', 'c')
         svg = tmp / 'h.svg'
@@ -114,7 +114,7 @@ class TestDualBackendConsistency(unittest.TestCase):
 class TestManifestCompleteness(unittest.TestCase):
 
     def test_render_figures_writes_manifest(self):
-        tmp = Path(tempfile.mkdtemp(prefix='rowviz-manifest-'))
+        tmp = Path(tempfile.mkdtemp(prefix='rowledger-manifest-'))
         rows = _clean_rows()
         cfg = {'numeric': ['signal', 'time'], 'categorical': ['batch'], 'group': 'batch',
                'units': {'signal': 'mV', 'time': 's'}}
@@ -138,7 +138,7 @@ class TestManifestCompleteness(unittest.TestCase):
     def test_element_reconciliation_covers_every_kind(self):
         """Every rendered figure carries element checks and they all agree with data."""
         import reconcile
-        tmp = Path(tempfile.mkdtemp(prefix='rowviz-recon-'))
+        tmp = Path(tempfile.mkdtemp(prefix='rowledger-recon-'))
         rows = _clean_rows()
         cfg = {'numeric': ['signal', 'time'], 'categorical': ['batch'], 'group': 'batch',
                'units': {'signal': 'mV', 'time': 's'}}

@@ -1,8 +1,8 @@
-"""Reproducible local benchmark: naive ad-hoc figure recipe vs RowViz, same data.
+"""Reproducible local benchmark: naive ad-hoc figure recipe vs RowLedger, same data.
 
 This is evidence for the "gain verifiability" point. It runs BOTH a naive recipe
 (the kind a base agent writes ad hoc: NA cast to 0, duplicates kept, a pie chart
-for a categorical, no error-bar semantics, truncated axis) and the RowViz
+for a categorical, no error-bar semantics, truncated axis) and the RowLedger
 decisions the pipeline actually makes, on the exact same file, and records both
 side by side. It does NOT claim any platform score -- the platform runs its own
 whiteboard comparison on the fixed cases. What it proves is that the differences
@@ -56,7 +56,7 @@ def naive_baseline(rows):
     }
 
 
-def rowviz(rows):
+def rowledger(rows):
     cfg = {'map': {'batch': 'lot', 'signal': 'reading', 'time': 'elapsed'},
            'numeric': ['signal'], 'categorical': ['batch'], 'group': 'batch',
            'missing': ['NA'], 'dedup': False}
@@ -98,20 +98,20 @@ def main():
         'dataset': 'example/measure.csv (6 synthetic rows; reading has one NA; '
                    'mapped rows 2 and 3 are identical)',
         'note': ('Deterministic local reproduction of the difference between a naive '
-                 'ad-hoc figure recipe and RowViz on the SAME data. Not a platform score. '
+                 'ad-hoc figure recipe and RowLedger on the SAME data. Not a platform score. '
                  'The platform runs its own base-vs-skill whiteboard on the fixed cases.'),
         'naive_baseline': naive_baseline(rows),
-        'rowviz': rowviz(rows),
+        'rowledger': rowledger(rows),
         'observed_differences': [
-            'naive casts NA to 0 -> reading mean with n=6; RowViz excludes it -> valid n=5 '
+            'naive casts NA to 0 -> reading mean with n=6; RowLedger excludes it -> valid n=5 '
             'and reports the missing count (sample size and center both wrong in baseline).',
-            'naive silently keeps the duplicated mapped row; RowViz reports the duplicate '
+            'naive silently keeps the duplicated mapped row; RowLedger reports the duplicate '
             'group and a first-only sensitivity n without deleting data.',
-            'naive draws a pie for the categorical and omits error bars/units; RowViz uses a '
+            'naive draws a pie for the categorical and omits error bars/units; RowLedger uses a '
             'sorted bar of counts, states the error-bar definition, and puts units on axes.',
-            'naive exports a 72 dpi screen PNG; RowViz exports editable SVG + 300 dpi PNG at a '
+            'naive exports a 72 dpi screen PNG; RowLedger exports editable SVG + 300 dpi PNG at a '
             'fixed column width with a colorblind-safe palette.',
-            'naive states only a mean; RowViz also emits a group ledger (row ids per group, '
+            'naive states only a mean; RowLedger also emits a group ledger (row ids per group, '
             'recomputed mean/SD/quartiles) plus an omnibus test with a stable T-id and Holm '
             'pairwise p-values, so every number can be traced back to its rows.',
         ],

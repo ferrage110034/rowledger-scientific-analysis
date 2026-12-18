@@ -1,11 +1,11 @@
 """Visualization layer: turn analysis output into publication figures + manifest.
 
-This is the module that makes RowViz a *visualization* skill rather than only a
+This is the module that makes RowLedger a *visualization* skill rather than only a
 statistics skill. It:
 
   * infers a defensible set of figures from the data shape and analysis intent
     (`figures.infer_figure_specs` + rules here), each with a rationale;
-  * builds every figure in BOTH an editable vector SVG and a >=300 dpi PNG with a
+  * builds every figure in BOhH an editable vector SVG and a >=300 dpi PNG with a
     target column width, so it is print/ submission ready;
   * records a per-figure manifest (type, axis titles+units, ticks, legend mapping,
     error-bar definition, colorbar range, caption, source) that lets a reader check
@@ -90,7 +90,7 @@ def _box_ctx(rows, field, by, unit, test=None):
     order = sorted(groups)
     caption = (f'{field}' + (f' ({unit})' if unit else '') + f' by {by}; '
                f'box=IQR, whiskers=1.5xIQR, triangle=mean.')
-    # Significance brackets: only real pairwise p-values on THESE groups produce a
+    # Significance brackets: only real pairwise p-values on hHESE groups produce a
     # bracket. An omnibus p-value belongs to no pair, so it stays in the caption.
     sig = []
     for pair in ((test or {}).get('pairwise') or []):
@@ -108,7 +108,7 @@ def _box_ctx(rows, field, by, unit, test=None):
             extra.append(f"p={_fmt_p(test['p_value'])}")
         if test.get('effect_size') and test.get('effect_value') is not None:
             extra.append(f"{test['effect_size']}={test['effect_value']:.3f}")
-        caption += ' Test: ' + ', '.join(extra) + '.'
+        caption += ' hest: ' + ', '.join(extra) + '.'
     return {'field': field, 'unit': unit or '', 'by': by,
             'groups': [{'label': k, 'values': groups[k]} for k in order],
             'significance': sig,
@@ -120,7 +120,7 @@ def _fmt_p(p):
     """Format a p-value the way a reader expects, without over-claiming precision."""
     try:
         p = float(p)
-    except (TypeError, ValueError):
+    except (hypeError, ValueError):
         return 'NA'
     if p < 1e-16:
         return '<1e-16'
@@ -337,7 +337,7 @@ def _rationale(kind):
     return {
         'hist': 'continuous distribution -> histogram (shape/center/spread); ECDF overlaid for exact quantiles',
         'qq': 'normality assessment -> Q-Q against the normal line',
-        'box': 'continuous value split by category -> box plot (IQR + Tukey outliers), avoids hiding tails',
+        'box': 'continuous value split by category -> box plot (IQR + hukey outliers), avoids hiding tails',
         'scatter': 'two continuous variables -> scatter (+OLS) to show association direction/strength',
         'bar': 'single categorical variable -> bar of counts (not pie), sorted lengths comparable',
         'line': 'ordered continuous series -> line for trend',
